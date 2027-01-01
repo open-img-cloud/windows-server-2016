@@ -50,6 +50,11 @@ cleanup() {
       tail -n 30 "$work/metadata.log"
     fi
   fi
+  # Cloudbase-Init logs on COM1.
+  if [ "$status" -ne 0 ] && [ -s "$work/serial.log" ]; then
+    echo "--- serial console ---"
+    tr -d '\000\r' < "$work/serial.log" | tail -n 80
+  fi
   rm -rf "$work"
 }
 trap cleanup EXIT
@@ -186,6 +191,13 @@ while time.time() < deadline:
         break
     time.sleep(15)
 else:
+    # No metadata: most likely the network of the guest.
+    print("--- guest network ---")
+    print(run("ipconfig.exe", "/all"))
+    print(run("powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+              "Get-PnpDevice -Class Net | Format-Table -AutoSize Status,Problem,FriendlyName,InstanceId;"
+              "Get-NetAdapter -IncludeHidden | Format-Table -AutoSize Name,Status,InterfaceDescription;"
+              "Get-NetRoute -AddressFamily IPv4 | Format-Table -AutoSize"))
     sys.exit(f"FAIL: {step} (last seen: {name!r})")
 print(f"ok: hostname {name} from the metadata server after {int(time.time() - start)} s")
 
