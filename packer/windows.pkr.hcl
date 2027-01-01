@@ -104,6 +104,7 @@ source "qemu" "windows" {
     abspath("${path.root}/../scripts/guest"),
     abspath("${path.root}/../config/cloud"),
     abspath("${path.root}/../unattended"),
+    abspath("${path.root}/../config/updates.txt"),
   ]
   cd_content = {
     "autounattend.xml" = local.autounattend
@@ -140,12 +141,26 @@ build {
     restart_timeout = "30m"
   }
 
+  # Pinned servicing stack and cumulative updates (config/updates.txt).
+  provisioner "powershell" {
+    environment_vars = ["OIC_INSTALL_UPDATES=${var.install_updates}"]
+    script           = "${path.root}/../scripts/guest/install-updates.ps1"
+  }
+
+  provisioner "windows-restart" {
+    restart_timeout = "1h"
+  }
+
+  # The other updates. Defender definitions are left out: on this release
+  # Windows Update offers them again after each install, which loops forever,
+  # and instances fetch current ones by themselves.
   # Packer has no conditional provisioners: when install_updates is false the
   # filter excludes every update, so the step only runs a search.
   provisioner "windows-update" {
     search_criteria = "IsInstalled=0"
     filters = var.install_updates ? [
       "exclude:$_.Title -like '*Preview*'",
+      "exclude:$_.Title -like '*KB2267602*'",
       "include:$true",
     ] : ["exclude:$true"]
     update_limit = 25

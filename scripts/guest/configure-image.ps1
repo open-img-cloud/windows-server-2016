@@ -42,4 +42,5 @@ Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies
 # Do not open Server Manager at every logon.
 Get-ScheduledTask -TaskName 'ServerManager' -ErrorAction SilentlyContinue | Disable-ScheduledTask | Out-Null
 
-Write-Host 'Image settings applied'
+$cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+Write-Host "Image settings applied, Windows build $($cv.CurrentBuild).$($cv.UBR)"

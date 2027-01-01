@@ -233,7 +233,10 @@ scripts/smoke.sh output/windows-server-2016-standard-bios/windows-server-2016-st
 3. Over WinRM, Packer runs:
    - `install-virtio-guest-tools.ps1`: all VirtIO drivers and the QEMU
      guest agent, then a reboot;
-   - Windows Update (`rgl/windows-update` plugin), unless `--no-updates`;
+   - `install-updates.ps1`: the servicing stack and cumulative updates
+     pinned in `config/updates.txt`, then a reboot, unless `--no-updates`;
+   - Windows Update (`rgl/windows-update` plugin) for the rest, except the
+     Defender definitions, unless `--no-updates`;
    - `configure-image.ps1`: time zone and NTP, ping, IPv6 EUI-64, power
      plan, RDP with NLA, shutdown without logon;
    - `install-cloudbase-init.ps1`: Cloudbase-Init MSI (stable channel)
@@ -444,6 +447,7 @@ scripts/
   build-all-editions.ps1     Windows host entry point (imaging tools)
   guest/*.ps1                run inside the build VM
 config/
+  updates.txt                        updates installed first: sha256 and URL
   cloud/cloudbase-init.conf          Cloudbase-Init, normal stage
   cloud/cloudbase-init-unattend.conf Cloudbase-Init, sysprep stage
   {standard,datacenter}-{bios,uefi}.ini  imaging tools configuration

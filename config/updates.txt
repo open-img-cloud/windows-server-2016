@@ -1,0 +1,9 @@
+# Microsoft updates installed first, in this order, before Windows Update:
+# <sha256>  <URL in the Microsoft Update Catalog>
+# Windows Update alone stops at the July 2025 cumulative update on the
+# evaluation ISO. Update both lines together: the servicing stack update
+# comes before the cumulative update of the same month.
+# 2026-12 servicing stack update, KB5134638
+5b96d498ccace67a24e9c842f989178db157cde47989816135f0d42714d96a24  https://catalog.s.download.windowsupdate.com/c/msdownload/update/software/secu/2026/12/windows10.0-kb5134638-x64_1c509c9ac726c349e6699e40467cd1f30cb6568d.msu
+# 2026-12 cumulative update (December 10, out-of-band), KB5143581, build 14393.9784
+5fc87b785fad3eaa1b4d1d19978401a04bcc30533dcb220bc313ec8d7ec24667  https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2026/12/windows10.0-kb5143581-x64_a44a2f58c9a7b0d1d7a623987553c969d24fec47.msu
